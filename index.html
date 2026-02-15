@@ -17,7 +17,7 @@ body{
   overflow:hidden;
 }
 
-.box{text-align:center;}
+.box{text-align:center; position:relative;}
 
 button{
   padding:15px 30px;
@@ -61,6 +61,9 @@ h1{color:#ff4d88;}
 function next(){
   page1.style.display="none";
   page2.style.display="block";
+
+  noBtn.style.left = "50%";
+  noBtn.style.top = "60%";
 }
 
 let size = 22;
@@ -70,23 +73,22 @@ let noOpacity = 1;
 function run(){
   const no = document.getElementById("noBtn");
 
-  // หนีไปตำแหน่งสุ่ม
-  no.style.left = Math.random()*80 + "%";
-  no.style.top = Math.random()*80 + "%";
+  const maxX = window.innerWidth - no.offsetWidth;
+  const maxY = window.innerHeight - no.offsetHeight;
 
-  // ปุ่มเป็นใหญ่ขึ้น
-  size += 14;
+  no.style.left = Math.random()*maxX + "px";
+  no.style.top = Math.random()*maxY + "px";
+
+  size += 18;
   yesBtn.style.fontSize = size + "px";
   yesBtn.style.padding = (size/2) + "px " + size + "px";
 
-  // ปุ่มไม่เป็นเล็กลง + จางลง
   noScale -= 0.1;
   noOpacity -= 0.1;
 
   no.style.transform = "scale(" + noScale + ")";
   no.style.opacity = noOpacity;
 
-  // หายเมื่อเล็กมากจริง ๆ
   if(noScale <= 0.2){
     no.style.display = "none";
   }
@@ -116,9 +118,3 @@ function yes(){
 
 </body>
 </html>
-
-</script>
-
-</body>
-</html>
-
