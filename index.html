@@ -17,9 +17,7 @@ body{
   overflow:hidden;
 }
 
-.box{
-  text-align:center;
-}
+.box{text-align:center;}
 
 button{
   padding:15px 30px;
@@ -42,9 +40,7 @@ button{
   position:absolute;
 }
 
-h1{
-  color:#ff4d88;
-}
+h1{color:#ff4d88;}
 </style>
 </head>
 
@@ -58,7 +54,7 @@ h1{
 <div class="box" id="page2" style="display:none;">
   <h1>พี่ครับเป็นแฟนกันไหมครับ💗</h1>
   <button class="yes" id="yesBtn" onclick="yes()">เป็น 💖</button>
-  <button class="no" id="noBtn" onmouseover="run()">ไม่เป็น 😢</button>
+  <button class="no" id="noBtn" onclick="run()">ไม่เป็น 😢</button>
 </div>
 
 <script>
@@ -68,25 +64,30 @@ function next(){
 }
 
 let size = 22;
+let noScale = 1;
+let noOpacity = 1;
 
 function run(){
   const no = document.getElementById("noBtn");
 
-  // ปุ่มไม่เป็นหนี
+  // หนีไปตำแหน่งสุ่ม
   no.style.left = Math.random()*80 + "%";
   no.style.top = Math.random()*80 + "%";
 
-  // ปุ่มเป็นใหญ่ขึ้นเร็ว
-  size += 12;
+  // ปุ่มเป็นใหญ่ขึ้น
+  size += 14;
   yesBtn.style.fontSize = size + "px";
   yesBtn.style.padding = (size/2) + "px " + size + "px";
 
-  // ปุ่มไม่เป็นเล็กลง + จาง
-  no.style.transform = "scale(0.85)";
-  no.style.opacity -= 0.1;
+  // ปุ่มไม่เป็นเล็กลง + จางลง
+  noScale -= 0.1;
+  noOpacity -= 0.1;
 
-  // ถ้าเล็กมากให้หาย
-  if(no.style.opacity <= 0){
+  no.style.transform = "scale(" + noScale + ")";
+  no.style.opacity = noOpacity;
+
+  // หายเมื่อเล็กมากจริง ๆ
+  if(noScale <= 0.2){
     no.style.display = "none";
   }
 }
@@ -115,3 +116,9 @@ function yes(){
 
 </body>
 </html>
+
+</script>
+
+</body>
+</html>
+
